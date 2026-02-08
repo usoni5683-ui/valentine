@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Varru ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff6a88,#ff99ac);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  width:340px;
+  padding:28px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 18px 35px rgba(0,0,0,0.3);
+}
+
+h1{
+  color:#ff3d68;
+}
+
+p{
+  font-size:18px;
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#yes{
+  background:#ff3d68;
+  color:white;
+}
+
+#no{
+  background:#ddd;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-120vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- soft background music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1 id="title">Hey Varru ❤️</h1>
+  <p id="msg">I know we’ve shared a past…<br>but my feelings were always real.</p>
+  <p id="question"><b>Will you be my Valentine again? 💖</b></p>
+
+  <button id="yes" onclick="yesClick()">YES 🙂</button>
+  <button id="no" onclick="noClick()">NO 😔</button>
+</div>
+
+<script>
+let noCount = 0;
+
+function noClick(){
+  noCount++;
+
+  if(noCount === 1){
+    document.getElementById("msg").innerHTML =
+      "I understand… 🥺<br>But I just wanted you to know how much you meant to me.";
+  }
+  else if(noCount === 2){
+    document.getElementById("msg").innerHTML =
+      "I won’t force anything 💔<br>Just one honest chance, from the heart.";
+    
+    const noBtn = document.getElementById("no");
+    noBtn.style.position = "absolute";
+    noBtn.onmouseover = moveNo;
+  }
+}
+
+function moveNo(){
+  const n=document.getElementById("no");
+  n.style.left=Math.random()*(window.innerWidth-120)+"px";
+  n.style.top=Math.random()*(window.innerHeight-60)+"px";
+}
+
+function yesClick(){
+  document.body.innerHTML =
+  "<h1 style='color:white;text-align:center;font-size:38px;'>Thank you for saying YES 🥹❤️<br>No matter what happens next,<br>I’ll always respect you 💕</h1>";
+}
+
+/* floating hearts */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=["❤️","💖","💕","💘"][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(18+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},350);
+</script>
+
+</body>
+</html>
